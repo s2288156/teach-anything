@@ -4,6 +4,14 @@ const lightbox = document.querySelector(".lightbox");
 const lightboxImage = document.querySelector(".lightbox-image");
 const lightboxCaption = document.querySelector(".lightbox-caption");
 const lightboxClose = document.querySelector(".lightbox-close");
+const answers = [...document.querySelectorAll("details.answer")];
+let printAnswerStates = [];
+
+function closeLightbox() {
+  if (!lightbox) return;
+  if (typeof lightbox.close === "function") lightbox.close();
+  else lightbox.removeAttribute("open");
+}
 
 if (toc && window.matchMedia("(max-width: 61.999rem)").matches) {
   toc.open = false;
@@ -66,17 +74,24 @@ for (const link of document.querySelectorAll("[data-lightbox]")) {
 }
 
 if (lightboxClose && lightbox) {
-  lightboxClose.addEventListener("click", () => {
-    if (typeof lightbox.close === "function") lightbox.close();
-    else lightbox.removeAttribute("open");
-  });
+  lightboxClose.addEventListener("click", closeLightbox);
 }
 
 if (lightbox) {
   lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox) {
-      if (typeof lightbox.close === "function") lightbox.close();
-      else lightbox.removeAttribute("open");
-    }
+    if (event.target === lightbox) closeLightbox();
   });
 }
+
+window.addEventListener("beforeprint", () => {
+  printAnswerStates = answers.map((answer) => answer.open);
+  answers.forEach((answer) => {
+    answer.open = true;
+  });
+});
+
+window.addEventListener("afterprint", () => {
+  answers.forEach((answer, index) => {
+    answer.open = printAnswerStates[index];
+  });
+});
