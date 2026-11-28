@@ -7,7 +7,8 @@
     "lint": "markdownlint-cli2 \"**/*.md\" \"#node_modules\"",
     "lint:fix": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" --fix",
     "check:html": "node scripts/check-html.js",
-    "check": "npm run check:html && npm run lint"
+    "check:nce2": "node scripts/check-nce2.js",
+    "check": "npm run check:html && npm run check:nce2 && npm run lint"
   },
   "devDependencies": {
     "markdownlint-cli2": "^0.23.3"

@@ -6,6 +6,7 @@ on:
     paths:
       - "index.html"
       - "oxygen-notes/**"
+      - "nce-2/**"
       - "scripts/**"
       - "package.json"
       - "package-lock.json"
@@ -45,6 +46,8 @@ jobs:
           cp index.html _site/
           cp -r oxygen-notes _site/oxygen-notes
           rm -rf _site/oxygen-notes/temp
+          cp -r nce-2 _site/nce-2
+          rm -rf _site/nce-2/temp
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v5
         with:
